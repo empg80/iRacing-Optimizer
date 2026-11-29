@@ -106,3 +106,14 @@ def test_old_sessions_without_system_data(tmp_path):
     csv_path, _ = demo.make(tmp_path)
     res = pipeline.run(csv_path)
     assert not any(c["area"] == "Equipo" for c in res.diagnostics["checks"])
+
+
+def test_windowed_opt_unknown_is_manual_not_warning():
+    """Nov-2026: con el valor ausente del registro Windows puede tenerlo activado; no se avisa, se pide revisarlo."""
+    s = {"windows": {"build": 26100, "windowed_opt": None, "background_recording": False}}
+    hw = _hw(**s)
+    titles = {c["title"] for c in syscheck.evaluate(hw)}
+    assert "Optimizaciones para juegos en ventana" not in titles
+    assert "windowed_opt" in {i["id"] for i in syscheck.manual_items(hw)}
+    hw["system"]["windows"]["windowed_opt"] = True
+    assert "windowed_opt" not in {i["id"] for i in syscheck.manual_items(hw)}

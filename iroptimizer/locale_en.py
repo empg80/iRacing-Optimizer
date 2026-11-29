@@ -2190,6 +2190,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                                                                                                                                                                                                                                 'as '
                                                                                                                                                                                                                                                                                                 'is.',
  'Optimizaciones para juegos en ventana': 'Optimizations for windowed games',
+ 'Optimizaciones para juegos en ventana activadas': 'Optimizations for windowed games turned on',
  'Optimizador de gráficos y rendimiento para iRacing': 'Graphics and performance optimizer for '
                                                        'iRacing',
  'Ordena la escena en varios hilos: descarga el hilo principal.': 'Sorts the scene on several '
@@ -3292,6 +3293,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'Vuelta': 'Lap',
  'Windows graba continuamente los últimos minutos de juego. Usa el codificador de la gráfica y algo de CPU y disco todo el rato.': 'Windows is constantly recording the last minutes of gameplay. It uses the GPU encoder and some CPU and disk all the time.',
  'Windows no está grabando en segundo plano.': 'Windows is not recording in the background.',
+ 'Windows no guarda este ajuste hasta que lo cambias, así que la app no puede leerlo. Mira en Configuración → Sistema → Pantalla → Gráficos que «Optimizaciones para juegos en ventana» está en Activado. Si lo apagas y lo vuelves a encender, Windows lo guarda y la app lo detectará sola.': 'Windows doesn\'t store this setting until you change it, so the app can\'t read it. Check in Settings → System → Display → Graphics that "Optimizations for windowed games" is On. If you turn it off and on again, Windows saves it and the app will detect it by itself.',
  'Windows tiene la pantalla a menos frecuencia de la que admite. Es muy habitual después de instalar un driver o cambiar de cable.': 'Windows has the display at a lower refresh rate than it supports. This is very common after installing a driver or changing cables.',
  'Ya existe un perfil con ese nombre. ¿Sobrescribir?': 'A profile with that name already exists. '
                                                        'Overwrite?',

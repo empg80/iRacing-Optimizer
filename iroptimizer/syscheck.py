@@ -150,11 +150,12 @@ def evaluate(hw: dict) -> list[dict]:
         if wo is True:
             add(_("Optimizaciones para juegos en ventana"), OK, _("Activadas"),
                 _("Los juegos en ventana usan el mismo modo de presentación que en pantalla completa (menos latencia, VRR)."))
-        else:
-            add(_("Optimizaciones para juegos en ventana"), WARN if wo is False else INFO,
-                _("Desactivadas") if wo is False else _("Sin configurar (valor de Windows)"),
+        elif wo is False:
+            add(_("Optimizaciones para juegos en ventana"), WARN, _("Desactivadas"),
                 _("iRacing en ventana o ventana sin bordes pasa por el compositor de Windows. Con esta opción usa el modo de presentación moderno: menos latencia y G-SYNC/FreeSync más fiable."),
                 [_("Configuración → Sistema → Pantalla → Gráficos → Cambiar la configuración de gráficos predeterminada → «Optimizaciones para juegos en ventana»: activado.")])
+        # Sin valor en el registro: Windows usa su valor por defecto, que según la versión y el equipo puede ser
+        # activado o desactivado, y no se puede leer. Va como comprobación manual (manual_items).
     bg = win.get("background_recording")
     if bg is True:
         add(_("Grabación en segundo plano de Xbox Game Bar"), WARN, _("Activada"),
@@ -176,6 +177,10 @@ def manual_items(hw: dict) -> list[dict]:
     refresh = ((hw or {}).get("display") or {}).get("refresh") or 0
     cpu = ((hw or {}).get("cpu") or {}).get("name") or ""
     items = []
+    win = (((hw or {}).get("system") or {}).get("windows") or {})
+    if (win.get("build") or 0) >= 22000 and "windowed_opt" in win and win.get("windowed_opt") is None:
+        items.append({"id": "windowed_opt", "title": _("Optimizaciones para juegos en ventana activadas"),
+                      "how": _("Windows no guarda este ajuste hasta que lo cambias, así que la app no puede leerlo. Mira en Configuración → Sistema → Pantalla → Gráficos que «Optimizaciones para juegos en ventana» está en Activado. Si lo apagas y lo vuelves a encender, Windows lo guarda y la app lo detectará sola.")})
     if refresh > 60:
         items.append({"id": "vrr_monitor", "title": _("Adaptive-Sync / FreeSync activado en el monitor"),
                       "how": _("En el menú del monitor (OSD), busca Adaptive-Sync, FreeSync o VRR y actívalo. En algunos monitores solo funciona con el modo juego activado.")})
