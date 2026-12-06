@@ -337,6 +337,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                    'drops.</td></tr>',
  '> 0,1 s el {big:.1f} % del tiempo · máx. {p1:.2f} s': '> 0.1 s {big:.1f} % of the time · max '
                                                         '{p1:.2f} s',
+ 'AJUSTAR': 'TUNE',
  'AMD Software → Pantalla → AMD FreeSync: activado.': 'AMD Software → Display → AMD FreeSync: on.',
  'Abrir carpeta': 'Open folder',
  'Abrir iRacing Optimizer': 'Open iRacing Optimizer',
@@ -545,7 +546,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'BIOS': 'BIOS',
  'BIOS anterior a mayo de 2023 con un Ryzen X3D: estas versiones podían subir el voltaje SoC por encima de 1,30 V con EXPO activado, lo que ha llegado a dañar procesadores.': 'BIOS older than May 2023 with a Ryzen X3D: these versions could push SoC voltage above 1.30 V with EXPO enabled, which has damaged processors.',
  'BIOS {v}': 'BIOS {v}',
- 'BIOS, RAM, gráfica, pantallas y Windows: lo que conviene tener bien antes de optimizar iRacing. Las filas «Manual» son ajustes que la app no puede leer: revísalos y márcalos.': 'BIOS, RAM, graphics card, displays and Windows: what should be right before optimizing iRacing. "Manual" rows are settings the app cannot read: review them and mark them.',
+ 'BIOS, RAM, gráfica, pantallas y Windows: lo que conviene tener bien antes de optimizar.': 'BIOS, RAM, graphics card, displays and Windows: what should be right before optimizing.',
  'Baja calidad de texturas o desactiva CarPaint2048x2048.': 'Lower texture quality or disable '
                                                             'CarPaint2048x2048.',
  'Bajo objetivo': 'Below target',
@@ -564,6 +565,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                                         'shadows, '
                                                                                                         'moderate '
                                                                                                         'effects.',
+ 'CARRERA': 'RACE',
  'CPU (hilo principal)': 'CPU (main thread)',
  'CPU / motor': 'CPU / engine',
  'CPU total {sca:.0f} %': 'Total CPU {sca:.0f} %',
@@ -623,6 +625,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                    'iRacing .ini '
                                                                                    'files is '
                                                                                    'saved.',
+ 'Calcula el campo de visión correcto para tu pantalla y posición.': 'Work out the correct field of view for your screen and seating position.',
  'Calcular ancho': 'Calculate width',
  'Calidad de conexión (pérdida de paquetes)': 'Connection quality (packet loss)',
  'Calidad gráfica': 'Graphics quality',
@@ -655,6 +658,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                                                                                                                     'may '
                                                                                                                                                                                     'look '
                                                                                                                                                                                     'different.',
+ 'Cambios propuestos a partir de la sesión, con prioridad y motivo.': 'Changes proposed from the session, with priority and reason.',
  'Carga de CPU en segundo plano': 'Background CPU load',
  'Carga de GPU': 'GPU load',
  'Carga de GPU normal.': 'Normal GPU load.',
@@ -859,6 +863,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'Copia concreta (carpeta en iroptimizer_backups)': 'Specific backup (folder in '
                                                     'iroptimizer_backups)',
  'Copia de seguridad: {bdir}': 'Backup: {bdir}',
+ 'Copias de los .ini hechas antes de cada cambio; restáuralas cuando quieras.': 'Copies of the .ini files made before every change; restore them whenever you like.',
  'Copias de seguridad': 'Backups',
  'Corriste en monitor, pero se leyó el archivo gráfico de VR, así que los ajustes y perfiles mostrados no son los que estabas usando.': 'You '
                                                                                                                                         'raced '
@@ -1419,6 +1424,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                                     'and '
                                                                                                     'system '
                                                                                                     'diagnostics.',
+ 'Graba una sesión mientras corres (o deja que se grabe sola al abrir iRacing).': 'Record a session while you drive (or let it record automatically when iRacing opens).',
  'Grabación automática': 'Auto-recording',
  'Grabación automática activada: empezará sola al abrir iRacing.': 'Auto-recording on: it will start by itself when you open iRacing.',
  'Grabación automática sin PresentMon: falta el permiso de Windows (botón «Dar permiso…»).': 'Auto-recording without PresentMon: the Windows permission is missing ("Grant permission…" button).',
@@ -1721,6 +1727,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                          'FPS '
                                                                                          'average '
                                                                                          '(1 s).',
+ 'Las filas «Manual» son ajustes que la app no puede leer: revísalos y márcalos.': '"Manual" rows are settings the app cannot read: review them and mark them.',
  'Las sesiones se guardan en {p0}': 'Sessions are saved in {p0}',
  'Las ventanas de esa pantalla (SimHub, overlays) se suelen dibujar en la tarjeta gráfica y se copian a la integrada a través de la RAM: no alivia a la CPU y añade algo de trabajo. Si lo hiciste para ganar rendimiento, compara dos sesiones antes de dejarlo así.': "Windows on that display (SimHub, overlays) are usually rendered on the graphics card and copied to the integrated GPU through RAM: it doesn't relieve the CPU and adds some work. If you did it to gain performance, compare two sessions before leaving it like that.",
  'Latencia con el servidor': 'Latency to the server',
@@ -2203,6 +2210,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                  'at and limit '
                                                                                  'their refresh '
                                                                                  'rate.',
+ 'PREPARAR': 'PREPARE',
  'Paginación a disco: {pf:.0f} fallos/s': 'Paging to disk: {pf:.0f} faults/s',
  'Panel de control de NVIDIA (Microsoft Store) → Pantalla → Configurar G-SYNC → «Habilitar para el modo de ventana y de pantalla completa». Para comprobarlo: menú Pantalla → Indicador de G-SYNC.': 'NVIDIA Control Panel (Microsoft Store) → Display → Set up G-SYNC → "Enable for windowed and full screen mode". To verify: Display menu → G-SYNC Indicator.',
  'Pantalla principal en la gráfica integrada': 'Main display on the integrated graphics',
@@ -2235,6 +2243,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'Perfil {name}: {p1} cambios': 'Profile {name}: {p1} changes',
  'Perfil «{p0}» guardado': 'Profile «{p0}» saved',
  'Perfiles': 'Profiles',
+ 'Perfiles de partida según tu equipo (monitor o VR).': 'Starting profiles for your hardware (monitor or VR).',
  'Perfiles genéricos. Si cargas una sesión, el tope de FPS y el LOD dinámico se ajustan a tu medición.': 'Generic '
                                                                                                          'profiles. '
                                                                                                          'If '
@@ -2459,6 +2468,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'Quitar permiso…': 'Remove permission…',
  'Quitar sombras de objetos de pista (tso) y dejar pista+coches.': 'Remove track object shadows '
                                                                    '(tso) and keep track+cars.',
+ 'Qué ha limitado el rendimiento en la sesión: CPU, GPU, tope, VR o sistema.': 'What limited performance in the session: CPU, GPU, cap, VR or system.',
  'Qué significa y cómo solucionarlo': 'What it means and how to fix it',
  'RAM y paginación': 'RAM and paging',
  'Radio de curvatura (mm)': 'Curvature radius (mm)',
@@ -3064,6 +3074,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
  'Tu configuración ya coincide con este perfil.': 'Your configuration already matches this '
                                                   'profile.',
  'Tu configuración ya coincide.': 'Your configuration already matches.',
+ 'Tu equipo y la configuración gráfica actual de iRacing.': "Your hardware and iRacing's current graphics settings.",
  'Tu tope ({desired:.0f}) está muy por encima de lo que sostienes en {lbl} (p10 {p2:.0f}). Bajarlo a {holdable} alisa el frametime. Mejor orden: aplica antes los recortes de CPU, vuelve a grabar y fija el tope con el nuevo p10.': 'Your '
                                                                                                                                                                                                                                       'cap '
                                                                                                                                                                                                                                       '({desired:.0f}) '
@@ -3100,6 +3111,7 @@ CATALOG = {'\n\nQué hacer:\n': '\n\nWhat to do:\n',
                                                                                                                                                                                                                                       'the '
                                                                                                                                                                                                                                       'new '
                                                                                                                                                                                                                                       'p10.',
+ 'Tus configuraciones guardadas para cambiar entre ellas con un clic.': 'Your saved configurations, to switch between them in one click.',
  'Un núcleo al 100 % casi continuo indica que el hilo principal no tiene margen; cualquier proceso que comparta ese núcleo provoca tirones.': 'A '
                                                                                                                                               'core '
                                                                                                                                               'at '

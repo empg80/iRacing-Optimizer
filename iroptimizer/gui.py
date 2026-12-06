@@ -22,6 +22,15 @@ from .safety import RENDERER_FILES
 from . import __version__, autorec, i18n, sharing, syscheck, updates, vr, apply as applier, config_reader, diagnostics, drift, fov, hardware, pipeline, presentmon, profiles, userprofiles
 
 APP = "iRacing Optimizer"
+# Colores de la navegación lateral (tk puro: el tema "vista" no deja colorear pestañas)
+ACCENT = "#0b5394"
+NAV_BG = "#1f2630"
+NAV_FG = "#c9d1db"
+NAV_GROUP = "#7d8a99"
+NAV_HOVER = "#2c3542"
+NAV_SEL_BG = "#e8eef5"
+NAV_SEL_FG = "#0b2a4a"
+HEAD_BG = "#f3f6f9"
 PRIO_TAG = {1: "p1", 2: "p2", 3: "p3"}
 BN = {"cap": _("En el tope"), "gpu": "GPU", "cpu": _("CPU / motor"), "mixed": _("Mixto"), "other": _("Sin datos GPU")}
 CHECK, UNCHECK = "☑", "☐"
@@ -134,6 +143,9 @@ class App(tk.Tk):
             s.theme_use("vista")
         elif "clam" in s.theme_names():
             s.theme_use("clam")
+        # Notebook sin pestañas: la navegación la hace la barra lateral
+        s.layout("Hidden.TNotebook", [("Notebook.client", {"sticky": "nswe"})])
+        s.layout("Hidden.TNotebook.Tab", [])
         s.configure("Big.TLabel", font=("Segoe UI", 20, "bold"))
         s.configure("Muted.TLabel", foreground="#666")
         s.configure("Accent.TButton", font=("Segoe UI", 10, "bold"))
@@ -205,20 +217,102 @@ class App(tk.Tk):
         ttk.Button(self.upd_btns, text=_("Ignorar esta versión"), command=self._upd_skip).pack(side="left", padx=3)
         ttk.Button(self.upd_btns, text="✕", width=3, command=self.upd_bar.pack_forget).pack(side="left", padx=3)
 
-        self.nb = ttk.Notebook(self)
-        self.nb.pack(fill="both", expand=True, padx=10, pady=(0, 6))
-        self._tab_equipo()
-        self._tab_sistema()
-        self._tab_monitor()
-        self._tab_diagnostico()
-        self._tab_analisis()
-        self._tab_perfiles()
-        self._tab_misperfiles()
-        self._tab_fov()
-        self._tab_copias()
+        # Navegación lateral por grupos + cabecera de página. El Notebook sigue
+        # existiendo (resto del código usa self.nb), pero con las pestañas ocultas.
+        self.body = tk.Frame(self, bg=NAV_BG)
+        self.body.pack(fill="both", expand=True, padx=10, pady=(0, 6))
+        self.nav = tk.Frame(self.body, bg=NAV_BG, width=225)
+        self.nav.pack(side="left", fill="y")
+        self.nav.pack_propagate(False)
+        page = ttk.Frame(self.body)
+        page.pack(side="left", fill="both", expand=True)
+        head = tk.Frame(page, bg=HEAD_BG)
+        head.pack(fill="x")
+        tk.Frame(head, bg=ACCENT, width=5).pack(side="left", fill="y")
+        self.page_title = tk.Label(head, bg=HEAD_BG, fg="#1a1a1a", anchor="w", font=("Segoe UI", 15, "bold"))
+        self.page_title.pack(fill="x", padx=12, pady=(8, 0))
+        self.page_desc = tk.Label(head, bg=HEAD_BG, fg="#555", anchor="w", justify="left", font=("Segoe UI", 9))
+        self.page_desc.pack(fill="x", padx=12, pady=(0, 8))
+        self.nb = ttk.Notebook(page, style="Hidden.TNotebook")
+        self.nb.pack(fill="both", expand=True)
+        self._nav_items: list[tuple[tk.Frame, tk.Label, tk.Frame]] = []
+        self._nav_meta: list[tuple[str, str]] = []
+        self.nb.bind("<<NotebookTabChanged>>", lambda e: self._nav_sync())
+
+        pages = [
+            (_("PREPARAR"), None),
+            (self._tab_equipo, _("Tu equipo y la configuración gráfica actual de iRacing.")),
+            (self._tab_sistema, _("BIOS, RAM, gráfica, pantallas y Windows: lo que conviene tener bien antes de optimizar.")),
+            (_("CARRERA"), None),
+            (self._tab_monitor, _("Graba una sesión mientras corres (o deja que se grabe sola al abrir iRacing).")),
+            (self._tab_diagnostico, _("Qué ha limitado el rendimiento en la sesión: CPU, GPU, tope, VR o sistema.")),
+            (self._tab_analisis, _("Cambios propuestos a partir de la sesión, con prioridad y motivo.")),
+            (_("AJUSTAR"), None),
+            (self._tab_perfiles, _("Perfiles de partida según tu equipo (monitor o VR).")),
+            (self._tab_misperfiles, _("Tus configuraciones guardadas para cambiar entre ellas con un clic.")),
+            (self._tab_fov, _("Calcula el campo de visión correcto para tu pantalla y posición.")),
+            (self._tab_copias, _("Copias de los .ini hechas antes de cada cambio; restáuralas cuando quieras.")),
+        ]
+        for build, desc in pages:
+            if desc is None:
+                self._nav_group(build)
+            else:
+                build()
+                self._nav_add(desc)
+        for i in range(min(9, len(self._nav_meta))):
+            self.bind_all(f"<Control-Key-{i + 1}>", lambda e, i=i: self.nb.select(i))
+        self.nb.enable_traversal()
+        self._nav_sync()
 
         self.status_var = tk.StringVar(value=_("Listo"))
         ttk.Label(self, textvariable=self.status_var, anchor="w", padding=(10, 3), relief="sunken").pack(fill="x")
+
+    # ------------------------------------------------------------------ navegación
+    def _nav_group(self, text):
+        tk.Label(self.nav, text=text, bg=NAV_BG, fg=NAV_GROUP, anchor="w",
+                 font=("Segoe UI", 8, "bold")).pack(fill="x", padx=14, pady=(14 if self._nav_items else 8, 2))
+
+    def _nav_add(self, desc):
+        idx = self.nb.index("end") - 1
+        row = tk.Frame(self.nav, bg=NAV_BG, cursor="hand2")
+        row.pack(fill="x")
+        bar = tk.Frame(row, bg=NAV_BG, width=4)
+        bar.pack(side="left", fill="y")
+        lbl = tk.Label(row, text=self.nb.tab(idx, "text"), bg=NAV_BG, fg=NAV_FG, anchor="w",
+                       font=("Segoe UI", 10), padx=12, pady=7, cursor="hand2")
+        lbl.pack(side="left", fill="x", expand=True)
+        for w in (row, lbl):
+            w.bind("<Button-1>", lambda e, i=idx: self.nb.select(i))
+            w.bind("<Enter>", lambda e, i=idx: self._nav_paint(i, hover=True))
+            w.bind("<Leave>", lambda e, i=idx: self._nav_paint(i))
+        self._nav_items.append((row, lbl, bar))
+        self._nav_meta.append((self.nb.tab(idx, "text"), desc))
+
+    def _nav_current(self):
+        try:
+            return self.nb.index(self.nb.select())
+        except tk.TclError:
+            return -1
+
+    def _nav_paint(self, i, hover=False):
+        row, lbl, bar = self._nav_items[i]
+        if i == self._nav_current():
+            bg, fg, accent, font = NAV_SEL_BG, NAV_SEL_FG, ACCENT, ("Segoe UI", 10, "bold")
+        else:
+            bg = NAV_HOVER if hover else NAV_BG
+            fg, accent, font = NAV_FG, bg, ("Segoe UI", 10)
+        row.configure(bg=bg)
+        lbl.configure(bg=bg, fg=fg, font=font)
+        bar.configure(bg=accent)
+
+    def _nav_sync(self):
+        cur = self._nav_current()
+        for i in range(len(self._nav_items)):
+            self._nav_paint(i)
+        if 0 <= cur < len(self._nav_meta):
+            title, desc = self._nav_meta[cur]
+            self.page_title.configure(text=title)
+            self.page_desc.configure(text=desc)
 
     def _tab_equipo(self):
         f = ttk.Frame(self.nb, padding=10)
@@ -252,8 +346,7 @@ class App(tk.Tk):
         ttk.Button(top, text=_("Comprobar de nuevo"), command=self.sys_recheck).pack(side="right")
         self.btn_sys_mark = ttk.Button(top, text=_("Marcar como revisada"), command=self._sys_toggle_manual, state="disabled")
         self.btn_sys_mark.pack(side="right", padx=6)
-        hint = ttk.Label(f, text=_("BIOS, RAM, gráfica, pantallas y Windows: lo que conviene tener bien antes de optimizar iRacing. "
-                            "Las filas «Manual» son ajustes que la app no puede leer: revísalos y márcalos."),
+        hint = ttk.Label(f, text=_("Las filas «Manual» son ajustes que la app no puede leer: revísalos y márcalos."),
                   style="Muted.TLabel", justify="left")
         hint.pack(anchor="w", fill="x", pady=(2, 6))
         hint.bind("<Configure>", lambda e: hint.configure(wraplength=max(200, e.width - 10)))
@@ -746,7 +839,7 @@ class App(tk.Tk):
     def _show_update(self, rel: dict):
         self._upd_rel = rel
         self.upd_msg.set(_("Nueva versión {v} disponible (tienes la {cur}).", v=rel["version"], cur=__version__))
-        self.upd_bar.pack(fill="x", before=self.nb)
+        self.upd_bar.pack(fill="x", before=self.body)
 
     def _upd_open(self, key: str):
         if self._upd_rel:
