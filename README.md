@@ -139,7 +139,7 @@ Los tests incluyen **sesiones reales anonimizadas** (`tests/fixtures/real`: Le M
 GitHub Actions compila el `.exe` en cada push a `main`; está disponible como *artifact* del workflow. Al publicar una Release (o subir una etiqueta `vX.Y.Z`), el workflow compila y adjunta el ejecutable:
 
 ```
-gh release create v0.9.5 --generate-notes
+gh release create vX.Y.Z --generate-notes
 ```
 
 ### Estructura
